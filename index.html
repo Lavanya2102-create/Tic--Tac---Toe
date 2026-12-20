@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Professional Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div id="particles-js"></div>
+  <div class="background">
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="cloud cloud4"></div>
+    <div class="cloud cloud5"></div>
+    <div class="cloud cloud6"></div>
+    <div class="cloud cloud7"></div>
+    <div class="cloud cloud8"></div>
+  </div>  
+  <div class="game-container">
+    <header>
+      <h2>Tic Tac Toe</h2>
+      <button id="theme-toggle">🌙</button>
+    </header>
+    <div class="menu">
+      <label for="gameMode">Mode:</label>
+      <select id="gameMode">
+        <option value="2player">2 Player</option>
+        <option value="easy">Easy Bot</option>
+        <option value="medium">Medium Bot</option>
+        <option value="hard">Hard Bot</option>
+      </select>
+    </div>
+
+    
+    <div class="board">
+      <div class="cell" data-index="0"></div>
+      <div class="cell" data-index="1"></div>
+      <div class="cell" data-index="2"></div>
+      <div class="cell" data-index="3"></div>
+      <div class="cell" data-index="4"></div>
+      <div class="cell" data-index="5"></div>
+      <div class="cell" data-index="6"></div>
+      <div class="cell" data-index="7"></div>
+      <div class="cell" data-index="8"></div>
+    </div>
+
+    
+    <div class="info" id="status">X's Turn</div>
+    <!-- ⏱️ Feature: Turn Timer -->
+<div id="turn-timer">⏱ 10</div>
+    <div id="emoji"></div>
+    <div class="controls">
+      <span>Score - X: <span id="scoreX">0</span> | O: <span id="scoreO">0</span></span><br/>
+      <button id="restart">Play Again</button>
+    </div>
+    <!-- 📊 Feature: Score History Table -->
+<section id="score-history-section">
+  <h3>🏆 Match History</h3>
+  <table id="score-history">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Winner</th>
+        <th>Mode</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Rows will be added dynamically -->
+    </tbody>
+  </table>
+</section>
+  </div>
+  
+
+  <script src="script.js"></script>
+  
+  <!-- 💬 Bot Chat Sidebar (Visible Only on Desktop) -->
+<div class="chat-sidebar" id="chatSidebar">
+  <div class="chat-header">🤖 Chat with Bot</div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Ask the bot..." />
+    <button onclick="sendBotMessage()">Send</button>
+  </div>
+</div>
+
+</body>
+</html>
